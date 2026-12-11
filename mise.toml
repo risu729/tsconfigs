@@ -26,9 +26,6 @@ lockfile = true
 lockfile_platforms = ["linux-x64", "macos-arm64"]
 experimental = true
 
-[settings.npm]
-package_manager = "bun"
-
 [task_config]
 includes = ["tasks.toml"]
 
