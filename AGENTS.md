@@ -49,6 +49,9 @@ git hooks, which `hk install --mise` runs through `mise x`.
   explicitly only when no earlier `mise run` or `mise exec` in the same job has
   installed the dependencies: before a step that needs `node_modules` without
   going through mise, or before a step that runs with `--no-deps`.
+- [`bunfig.toml`](bunfig.toml) makes Bun resolve only versions released at
+  least one day ago (`minimumReleaseAge`), the same cooldown as the shared
+  Renovate preset.
 - `[deps]` is experimental in mise, so `experimental = true` stays in
   `[settings]` while the repository uses it.
 
