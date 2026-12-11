@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { resolve } from "node:path";
+import path from "node:path";
 
 import { $ } from "bun";
 
@@ -14,19 +14,19 @@ const tsconfigPaths: string[] = [
 ];
 
 describe("tsc --showConfig", async () => {
-	for await (const path of tsconfigPaths) {
-		it(path, async () => {
-			const output = await $`tsc --showConfig --project ${path}`.text();
-			const rootDir = resolve(path, "..");
+	for await (const tsconfigPath of tsconfigPaths) {
+		it(tsconfigPath, async () => {
+			const output = await $`tsc --showConfig --project ${tsconfigPath}`.text();
+			const rootDir = path.resolve(tsconfigPath, "..");
 			expect(output.replaceAll(rootDir, ".")).toMatchSnapshot();
 		});
 	}
 });
 
 describe("tsc", async () => {
-	for await (const path of tsconfigPaths) {
-		it(path, async () => {
-			await $`tsc --project ${path}`;
+	for await (const tsconfigPath of tsconfigPaths) {
+		it(tsconfigPath, async () => {
+			await $`tsc --project ${tsconfigPath}`;
 		});
 	}
 });

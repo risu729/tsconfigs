@@ -1,6 +1,6 @@
 {
 	"$schema": "https://raw.githubusercontent.com/oxc-project/oxc/main/npm/oxlint/configuration_schema.json",
-	"plugins": ["import", "jsdoc", "node", "promise"],
+	"plugins": ["import", "jsdoc", "node", "oxc", "promise", "typescript", "unicorn"],
 	"categories": {
 		"correctness": "error",
 		"nursery": "error",
@@ -19,6 +19,19 @@
 		"import/no-default-export": "allow",
 		"import/no-nodejs-modules": "allow",
 		"import/no-relative-parent-imports": "allow",
-		"import/unambiguous": "allow"
-	}
+		"import/unambiguous": "allow",
+		// the code targets current runtimes, not ES5 or ES2017
+		"oxc/no-async-await": "allow",
+		"oxc/no-optional-chaining": "allow",
+		"oxc/no-rest-spread-properties": "allow"
+	},
+	"overrides": [
+		{
+			// tsc --project needs an input file for each preset in the tests
+			"files": ["presets/*/src/fixtures.ts"],
+			"rules": {
+				"unicorn/no-empty-file": "allow"
+			}
+		}
+	]
 }
