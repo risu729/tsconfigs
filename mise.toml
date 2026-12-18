@@ -26,8 +26,25 @@ lockfile = true
 lockfile_platforms = ["linux-x64", "macos-arm64"]
 experimental = true
 
-[task_config]
-includes = ["tasks.toml"]
+[tasks.test]
+run = "bun test"
+description = "Run tests."
+
+[tasks."test:update-snapshots"]
+run = "bun test --update-snapshots"
+description = "Update test snapshots."
+
+[tasks.check]
+usage = '''
+flag "--lint" help="Run hk check instead of fix"
+'''
+run = """
+hk \
+  {% if usage.lint %}check{% else %}fix{% endif %} \
+  {% if env.GITHUB_ACTIONS is defined %}--github-annotations {% endif %}\
+  --all --no-progress --no-fail-fast
+"""
+description = "Run hk linters and formatters."
 
 [deps.bun]
 auto = true

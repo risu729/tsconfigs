@@ -26,6 +26,10 @@ postinstall hook also runs `hk install --mise`, which installs the git hooks.
 | Tests                      | `mise run test`                  |
 | Update test snapshots      | `mise run test:update-snapshots` |
 
+Tasks live in [`mise.toml`](mise.toml) under `[tasks]`. Put a file task in
+`mise-tasks/`, which mise loads by default, instead of adding a `tasks.toml` or
+`[task_config] includes` (risu, 2026-12-18).
+
 Review snapshot changes in [`test/__snapshots__/`](test/__snapshots__) as part
 of the change; they show the effective compiler options consumers get.
 
