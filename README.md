@@ -1,8 +1,12 @@
 # Risu's tsconfigs
 
-This repository is for [tsconfig presets](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html) to be used in my projects.
+This repository is for
+[tsconfig presets](https://www.typescriptlang.org/docs/handbook/tsconfig-json.html)
+to be used in my projects.
 
 ## Usage
+
+Install the package, then extend a preset from your `tsconfig.json`.
 
 ### Install
 
