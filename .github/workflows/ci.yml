@@ -55,23 +55,11 @@ jobs:
           version: 2026.12.11
       - name: Run tests
         run: mise run test
-  ci-check:
-    name: CI Check
-    needs:
-      - lint
-      - test
-    if: >-
-      ${{ !cancelled() && (contains(needs.*.result, 'failure')
-      || contains(needs.*.result, 'cancelled')) }}
-    runs-on: ubuntu-26.04
-    timeout-minutes: 5
-    permissions: {}
-    steps:
-      - run: exit 1
   actions-timeline:
     name: Generate Actions Timeline
     needs:
-      - ci-check
+      - lint
+      - test
     if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-26.04
     timeout-minutes: 5
