@@ -1,38 +1,38 @@
 {
-	"$schema": "https://json.schemastore.org/package.json",
-	"name": "@risu729/tsconfigs",
-	"version": "0.0.0-development",
-	"homepage": "https://github.com/risu729/tsconfigs#readme",
-	"bugs": {
-		"url": "https://github.com/risu729/tsconfigs/issues"
-	},
-	"license": "MIT",
-	"author": "risu729",
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/risu729/tsconfigs.git"
-	},
-	"files": [
-		"presets"
-	],
-	"type": "module",
-	"exports": {
-		".": "./presets/base.json",
-		"./base": "./presets/base.json",
-		"./bundler": "./presets/bundler/base.json",
-		"./bundler/base": "./presets/bundler/base.json",
-		"./package.json": "./package.json",
-		"./tsc": "./presets/tsc/base.json",
-		"./tsc/base": "./presets/tsc/base.json"
-	},
-	"publishConfig": {
-		"access": "public",
-		"provenance": true
-	},
-	"devDependencies": {
-		"@types/bun": "1.5.0"
-	},
-	"peerDependencies": {
-		"typescript": "^6.0.0 || ^7.0.0"
-	}
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "@risu729/tsconfigs",
+  "version": "0.0.0-development",
+  "homepage": "https://github.com/risu729/tsconfigs#readme",
+  "bugs": {
+    "url": "https://github.com/risu729/tsconfigs/issues"
+  },
+  "license": "MIT",
+  "author": "risu729",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/risu729/tsconfigs.git"
+  },
+  "files": [
+    "presets"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./presets/base.json",
+    "./base": "./presets/base.json",
+    "./bundler": "./presets/bundler/base.json",
+    "./bundler/base": "./presets/bundler/base.json",
+    "./package.json": "./package.json",
+    "./tsc": "./presets/tsc/base.json",
+    "./tsc/base": "./presets/tsc/base.json"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "devDependencies": {
+    "@types/bun": "1.5.0"
+  },
+  "peerDependencies": {
+    "typescript": "^6.0.0 || ^7.0.0"
+  }
 }
